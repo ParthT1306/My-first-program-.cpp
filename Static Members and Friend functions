@@ -1,0 +1,89 @@
+
+#include <iostream>
+using namespace std;
+
+// Static Example
+class StaticExample {
+private:
+    static int count;
+    int id;
+
+public:
+    StaticExample() {
+        count++;
+        id = count;
+    }
+
+    static void showCount() {
+        cout << "Total objects created: " << count << endl;
+    }
+
+    void display() {
+        cout << "Object ID: " << id << endl;
+    }
+};
+
+// Initialize static variable
+int StaticExample::count = 0;
+
+// Friend Function Example
+class ClassB;
+
+class ClassA {
+private:
+    int valueA;
+
+public:
+    ClassA(int v) {
+        valueA = v;
+    }
+
+    friend void compareValues(ClassA &a, ClassB &b);
+};
+
+class ClassB {
+private:
+    int valueB;
+
+public:
+    ClassB(int v) {
+        valueB = v;
+    }
+
+    friend void compareValues(ClassA &a, ClassB &b);
+};
+
+// Friend function
+void compareValues(ClassA &a, ClassB &b) {
+    cout << "\nValue in ClassA: " << a.valueA << endl;
+    cout << "Value in ClassB: " << b.valueB << endl;
+
+    if (a.valueA > b.valueB)
+        cout << "ClassA value is greater";
+    else if (a.valueA < b.valueB)
+        cout << "ClassB value is greater";
+    else
+        cout << "Both values are equal";
+}
+
+int main() {
+
+    cout << "STATIC MEMBER EXAMPLE\n";
+
+    StaticExample obj1, obj2, obj3;
+
+    obj1.display();
+    obj2.display();
+    obj3.display();
+
+    StaticExample::showCount();
+
+    cout << "\nFRIEND FUNCTION EXAMPLE\n";
+
+    ClassA a(50);
+    ClassB b(30);
+
+    compareValues(a, b);
+
+    return 0;
+}
